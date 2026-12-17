@@ -1,21 +1,41 @@
-<div class="footer">
+<footer class="footer">
     <div class="footer__content">
         <div class="footer__logo">Store-app</div>
         <p class="store-description">Your one-stop shop for all your needs!</p>
     </div>
 
-    <div class="footer__links">
+    <nav class="footer__links" aria-label="Quick links">
         <h3>Quick Links</h3>
         <a routerLink="/" class="footer-link">Home</a>
         <a routerLink="/products" class="footer-link">Products</a>
         <a routerLink="/about" class="footer-link">About</a>
         <a routerLink="/contact" class="footer-link">Contact</a>
-    </div>
+    </nav>
 
     <div class="social-links">
         <h3>Follow Us</h3>
-        <a href="https://www.facebook.com" target="_blank" class="social-link">Facebook</a>
-        <a href="https://www.twitter.com" target="_blank" class="social-link">Twitter</a>
-        <a href="https://www.instagram.com" target="_blank" class="social-link">Instagram</a>
+        <a
+            href="https://www.facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+        >Facebook</a>
+        <a
+            href="https://www.twitter.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+        >Twitter</a>
+        <a
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+        >Instagram</a>
     </div>
-</div>
+    <div class="footer__legal">
+        <p>&copy; 2024 Store-app. All rights reserved.</p>
+        <a routerLink="/privacy-policy" class="footer-link">Privacy Policy</a>
+        <a routerLink="/terms-of-service" class="footer-link">Terms of Service</a>
+    </div>
+</footer>

@@ -173,9 +173,3 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .header-nav__menu,
-  .header-nav__auth {
-    transition: opacity 150ms ease;
-  }
-}
