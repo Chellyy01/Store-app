@@ -10,4 +10,14 @@ import { lucideShoppingBag } from '@ng-icons/lucide';
   templateUrl: './navbar.html',
   providers: [provideIcons({ lucideShoppingBag })],
 })
-export class Navbar {}
+export class Navbar {
+  menuOpen = false;
+
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+}

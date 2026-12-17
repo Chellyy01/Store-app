@@ -1,34 +1,46 @@
-<div class="header-nav">
-    <div class="header-nav__logo">
-        <a routerLink="/" class="header-nav__logo-link">
-        <h1>Store-app</h1>
-        </a>
-    </div>
-    <nav class="header-nav__menu">
-        <ul class="header-nav__menu-list">
-        <li class="header-nav__menu-item">
-            <a routerLink="/" class="header-nav__menu-link">Home</a>
-        </li>
-        <li class="header-nav__menu-item">
-            <a routerLink="/products" class="header-nav__menu-link">Products</a>
-        </li>
-        <li class="header-nav__menu-item">
-            <a routerLink="/about" class="header-nav__menu-link">About</a>
-        </li>
-        <li class="header-nav__menu-item">
-            <a routerLink="/contact" class="header-nav__menu-link">Contact</a>
-        </li>
-        </ul>
-    </nav>
+<div class="header-nav" [class.header-nav--open]="menuOpen">
+  <div class="header-nav__logo">
+    <a routerLink="/" class="header-nav__logo-link">
+      <h1>Store-app</h1>
+    </a>
+  </div>
+  <button
+    class="header-nav__toggle"
+    type="button"
+    [attr.aria-expanded]="menuOpen"
+    aria-controls="primary-navigation"
+    [attr.aria-label]="menuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+    (click)="toggleMenu()"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav class="header-nav__menu">
+    <ul id="primary-navigation" class="header-nav__menu-list">
+      <li class="header-nav__menu-item">
+        <a routerLink="/" class="header-nav__menu-link" (click)="closeMenu()">Home</a>
+      </li>
+      <li class="header-nav__menu-item">
+        <a routerLink="/products" class="header-nav__menu-link" (click)="closeMenu()">Products</a>
+      </li>
+      <li class="header-nav__menu-item">
+        <a routerLink="/about" class="header-nav__menu-link" (click)="closeMenu()">About</a>
+      </li>
+      <li class="header-nav__menu-item">
+        <a routerLink="/contact" class="header-nav__menu-link" (click)="closeMenu()">Contact</a>
+      </li>
+    </ul>
+  </nav>
 
-    <div class="header-cart-display">
-        <a routerLink="/cart" class="header-cart-link">
-            <span class="header-cart-count">0</span>
-            <ng-icon name="lucideShoppingBag"></ng-icon>
-        </a>
-    </div>
-    <div class="header-nav__auth">
-        <a routerLink="/login" class="header-nav__auth-link">Login</a>
-        <a routerLink="/register" class="header-nav__auth-link">Register</a>
-    </div>
+  <div class="header-cart-display">
+    <a routerLink="/cart" class="header-cart-link">
+      <span class="header-cart-count">0</span>
+      <ng-icon name="lucideShoppingBag"></ng-icon>
+    </a>
+  </div>
+  <div class="header-nav__auth">
+    <a routerLink="/login" class="header-nav__auth-link" (click)="closeMenu()">Login</a>
+    <a routerLink="/register" class="header-nav__auth-link" (click)="closeMenu()">Register</a>
+  </div>
 </div>
