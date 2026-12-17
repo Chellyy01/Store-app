@@ -1,0 +1,40 @@
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-image: url('C:\\Users\\ADMN\\Desktop\\Store-app\\src\\app\\freestocks-_3Q3tsJ01nc-unsplash.jpg');
+  background-size: cover;
+  text-align: center;
+  linear-gradient: (to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+  /* background-overlay: rgba(0, 0, 0, 0.5); */
+}
+.hero-section h1 {
+  font-size: 3rem;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.hero-section p {
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 2rem;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+
+}
+.hero-buttons button {
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.5);
+  padding: 1rem;
+    border-radius: 0.5rem;
+    color: #fff;
+  transition: background-color 0.3s ease;
+}
+.hero-buttons button:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
