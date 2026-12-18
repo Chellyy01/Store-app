@@ -1,0 +1,158 @@
+.featured-categories {
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 5vw, 4rem);
+  background-color: #f8f7f4;
+  color: #20201e;
+}
+
+.featured-categories__inner {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+}
+
+.featured-categories__eyebrow {
+  margin: 0 0 0.6rem;
+  color: #756d62;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.featured-categories__title {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.category-card {
+  position: relative;
+  display: flex;
+  min-height: 17rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 0.75rem;
+  color: #20201e;
+  text-decoration: none;
+  isolation: isolate;
+  background-position: center;
+  background-size: cover;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.category-card::before,
+.category-card::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  content: '';
+  transition: transform 250ms ease;
+}
+
+.category-card::before {
+  top: -3rem;
+  right: -2rem;
+  width: 14rem;
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.category-card::after {
+  top: 2rem;
+  right: 3rem;
+  width: 8rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(32, 32, 30, 0.12);
+}
+
+.category-card--women {
+  background-image:
+    linear-gradient(145deg, rgba(241, 217, 210, 0.35), rgba(232, 196, 186, 0.55)),
+    url('../../../../ikshana-productions-xDUwFraNJbg-unsplash.jpg');
+}
+
+.category-card--men {
+  background-image:
+    linear-gradient(145deg, rgba(214, 224, 229, 0.35), rgba(185, 203, 211, 0.55)),
+    url('../../../../good-faces-IL1oeY0pN2k-unsplash.jpg');
+}
+
+.category-card--accessories {
+  background-image:
+    linear-gradient(145deg, rgba(232, 222, 200, 0.35), rgba(215, 198, 165, 0.55)),
+    url('../../../../marissa-grootes-D4jRahaUaIc-unsplash.jpg');
+}
+
+.category-card__number {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  color: rgba(32, 32, 30, 0.65);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.category-card__name {
+  max-width: 13ch;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.category-card__action {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.75rem rgba(32, 32, 30, 0.12);
+}
+
+.category-card:hover::before {
+  transform: scale(1.08);
+}
+
+.category-card:hover::after {
+  transform: translate(-0.3rem, 0.3rem);
+}
+
+.category-card:focus-visible {
+  outline: 3px solid #20201e;
+  outline-offset: 4px;
+}
+
+@media (max-width: 36rem) {
+  .category-card {
+    min-height: 14rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .category-card::before,
+  .category-card::after {
+    transition: none;
+  }
+
+  .category-card:hover {
+    transform: none;
+  }
+}

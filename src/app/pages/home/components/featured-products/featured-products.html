@@ -1,0 +1,30 @@
+<section class="featured-products" aria-labelledby="featured-products-title">
+  <div class="featured-products__inner">
+    <p class="featured-products__eyebrow">Picked for you</p>
+    <h2 id="featured-products-title" class="featured-products__title">
+      Featured products
+    </h2>
+
+    <div class="product-grid">
+    @for(product of featuredProducts(); track product.id) {
+      <article class="product-card">
+        <div
+          class="product-card__image product-card__image--bag"
+          role="img"
+          aria-label="Fashion accessories"
+        >
+          <img src={product.image_url} alt={product.name} />
+        </div>
+        <div class="product-card__details">
+          <h3 class="product-card__name">{{ product.name }}</h3>
+          <div class="product-card__price">
+            <span class="product-card__current-price">${{ product.price.toFixed(2) }}</span>
+          </div>
+          <p class="product-card__stock"><span>{{ product.stock_quantity }}</span> in stock</p>
+          <button class="product-card__button" type="button">Add to Cart</button>
+        </div>
+      </article>
+    }
+    </div>
+  </div>
+</section>
