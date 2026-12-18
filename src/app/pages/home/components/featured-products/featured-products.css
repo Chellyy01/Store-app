@@ -49,16 +49,11 @@
   background-size: cover;
 }
 
-.product-card__image--dress {
-  background-image: url('../../../../ikshana-productions-xDUwFraNJbg-unsplash.jpg');
-}
-
-.product-card__image--shirt {
-  background-image: url('../../../../good-faces-IL1oeY0pN2k-unsplash.jpg');
-}
-
-.product-card__image--bag {
-  background-image: url('../../../../marissa-grootes-D4jRahaUaIc-unsplash.jpg');
+.product-card__image img {
+  display: block;
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
 }
 
 .product-card__discount {
@@ -73,7 +68,21 @@
   font-weight: 700;
   text-transform: uppercase;
 }
-
+.featured-products__view-all-button {
+  display: block;
+  margin: 2rem auto 0;
+  padding: 0.875rem 1.5rem;
+  border: 1px solid rgba(32, 32, 30, 0.8);
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.55);
+  color: #20201e;
+  font: inherit;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
 .product-card__details {
   display: flex;
   min-height: 12rem;
@@ -141,6 +150,10 @@
 @media (max-width: 36rem) {
   .product-card__image {
     min-height: 16rem;
+  }
+
+  .product-card__image img {
+    height: 16rem;
   }
 }
 

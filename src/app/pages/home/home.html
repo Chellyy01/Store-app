@@ -1,5 +1,7 @@
 <app-hero-section></app-hero-section>
-<app-featured-category></app-featured-category>
+<app-featured-category
+    [featuredCategory]="productsCategory"
+></app-featured-category>
 <app-featured-products
   [featuredProducts]="products.filter(product => product.isFeatured)"
 ></app-featured-products>

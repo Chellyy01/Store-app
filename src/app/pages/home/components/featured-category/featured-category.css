@@ -35,77 +35,56 @@
 .category-card {
   position: relative;
   display: flex;
-  min-height: 17rem;
+  width: 100%;
+  height: clamp(18rem, 30vw, 24rem);
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
   overflow: hidden;
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 0.75rem;
-  color: #20201e;
+  color: #fff;
   text-decoration: none;
   isolation: isolate;
-  background-position: center;
-  background-size: cover;
+  background-color: #444;
   transition:
     transform 180ms ease,
     box-shadow 180ms ease;
 }
 
-.category-card::before,
 .category-card::after {
   position: absolute;
-  z-index: -1;
-  border-radius: 50%;
+  z-index: 0;
+  inset: 0;
   content: '';
+  background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.category-card__image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   transition: transform 250ms ease;
-}
-
-.category-card::before {
-  top: -3rem;
-  right: -2rem;
-  width: 14rem;
-  aspect-ratio: 1;
-  background: rgba(255, 255, 255, 0.42);
-}
-
-.category-card::after {
-  top: 2rem;
-  right: 3rem;
-  width: 8rem;
-  aspect-ratio: 1;
-  border: 1px solid rgba(32, 32, 30, 0.12);
-}
-
-.category-card--women {
-  background-image:
-    linear-gradient(145deg, rgba(241, 217, 210, 0.35), rgba(232, 196, 186, 0.55)),
-    url('../../../../ikshana-productions-xDUwFraNJbg-unsplash.jpg');
-}
-
-.category-card--men {
-  background-image:
-    linear-gradient(145deg, rgba(214, 224, 229, 0.35), rgba(185, 203, 211, 0.55)),
-    url('../../../../good-faces-IL1oeY0pN2k-unsplash.jpg');
-}
-
-.category-card--accessories {
-  background-image:
-    linear-gradient(145deg, rgba(232, 222, 200, 0.35), rgba(215, 198, 165, 0.55)),
-    url('../../../../marissa-grootes-D4jRahaUaIc-unsplash.jpg');
 }
 
 .category-card__number {
   position: absolute;
+  z-index: 1;
   top: 1.5rem;
   left: 1.5rem;
-  color: rgba(32, 32, 30, 0.65);
+  color: #fff;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 
 .category-card__name {
+  position: relative;
+  z-index: 1;
   max-width: 13ch;
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 700;
@@ -113,6 +92,8 @@
 }
 
 .category-card__action {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -126,12 +107,8 @@
   box-shadow: 0 0.75rem 1.75rem rgba(32, 32, 30, 0.12);
 }
 
-.category-card:hover::before {
-  transform: scale(1.08);
-}
-
-.category-card:hover::after {
-  transform: translate(-0.3rem, 0.3rem);
+.category-card:hover .category-card__image {
+  transform: scale(1.04);
 }
 
 .category-card:focus-visible {
@@ -141,14 +118,13 @@
 
 @media (max-width: 36rem) {
   .category-card {
-    min-height: 14rem;
+    height: 18rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .category-card,
-  .category-card::before,
-  .category-card::after {
+  .category-card__image {
     transition: none;
   }
 

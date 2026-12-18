@@ -6,41 +6,24 @@
     </h2>
 
     <div class="category-grid">
-      <a
-        routerLink="/products"
-        class="category-card category-card--women"
-        aria-label="Shop Women's Wear"
-      >
-        <span class="category-card__number" aria-hidden="true">01</span>
-        <span class="category-card__name">Women's Wear</span>
-        <span class="category-card__action">
-          Explore collection <span aria-hidden="true">&rarr;</span>
-        </span>
-      </a>
-
-      <a
-        routerLink="/products"
-        class="category-card category-card--men"
-        aria-label="Shop Men's Wear"
-      >
-        <span class="category-card__number" aria-hidden="true">02</span>
-        <span class="category-card__name">Men's Wear</span>
-        <span class="category-card__action">
-          Explore collection <span aria-hidden="true">&rarr;</span>
-        </span>
-      </a>
-
-      <a
-        routerLink="/products"
-        class="category-card category-card--accessories"
-        aria-label="Shop Accessories"
-      >
-        <span class="category-card__number" aria-hidden="true">03</span>
-        <span class="category-card__name">Accessories</span>
-        <span class="category-card__action">
-          Explore collection <span aria-hidden="true">&rarr;</span>
-        </span>
-      </a>
+      @for (category of featuredCategory(); track category.id) {
+        <a
+          routerLink="/products"
+          class="category-card"
+          [attr.aria-label]="'Shop ' + category.name"
+        >
+          <img
+            [src]="category.image_url"
+            [alt]="category.name"
+            class="category-card__image"
+          />
+          <span class="category-card__number" aria-hidden="true">{{ category.id }}</span>
+          <span class="category-card__name">{{ category.name }}</span>
+          <span class="category-card__action">
+            Explore collection <span aria-hidden="true">&rarr;</span>
+          </span>
+        </a>
+      }
     </div>
   </div>
 </section>

@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Category } from '../../../../models/category.model';
 
 @Component({
   imports: [RouterLink],
@@ -7,4 +8,6 @@ import { RouterLink } from '@angular/router';
   styleUrl: './featured-category.css',
   templateUrl: './featured-category.html',
 })
-export class FeaturedCategory {}
+export class FeaturedCategory {
+  featuredCategory = input<Category[]>([]);
+}
