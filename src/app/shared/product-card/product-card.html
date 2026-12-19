@@ -1,1 +1,48 @@
-<p>product-card works!</p>
+<article class="product-card">
+  <div class="product-card__media">
+    <img
+      class="product-card__image"
+            [src]="product().image_url"
+      [alt]="product().name"
+    />
+    @if(product().isDiscounted) {
+      <span class="product-card__discount-badge" aria-label="Discounted">{{ product().discountPercentage }}% Off</span>
+    }
+  </div>
+
+  <div class="product-card__content">
+    <h2 class="product-card__name">{{ product().name }}</h2>
+    <p class="product-card__price">
+  @if (product().isDiscounted) {
+    <span class="product-card__original-price">
+      ${{ product().price.toFixed(2) }}
+    </span>
+  }
+  <span class="product-card__selling-price">
+    ${{ product().isDiscounted
+      ? (product().price * (1 - product().discountPercentage! / 100)).toFixed(2)
+      : product().price.toFixed(2) }}
+  </span>
+</p>
+    <p class="product-card__stock">
+      @if(product().stock_quantity > 0) {
+        <span class="product-card__stock-indicator product-card__stock-indicator--in-stock">
+          {{ product().stock_quantity }} in stock
+        </span>
+      } @else {
+        <span class="product-card__stock-indicator product-card__stock-indicator--out-of-stock">
+          Out of stock
+        </span>
+      }
+    </p>
+
+    <a class="product-card__details" href="/products">View product details</a>
+    <button class="product-card__add-button" type="button" [disabled]="product().stock_quantity === 0">
+      @if(product().stock_quantity === 0) {
+        Out of stock
+      } @else {
+        Add to Cart
+      }
+    </button>
+  </div>
+</article>

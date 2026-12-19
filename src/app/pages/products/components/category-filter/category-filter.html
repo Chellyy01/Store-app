@@ -1,1 +1,55 @@
-<p>category-filter works!</p>
+<section class="category-filter" aria-labelledby="category-filter-title">
+  <div class="category-filter__heading">
+    <div>
+      <p class="category-filter__eyebrow">Browse the collection</p>
+      <h2 id="category-filter-title" class="category-filter__title">
+        Shop by category
+      </h2>
+    </div>
+    <p class="category-filter__hint">Choose a category to narrow your view</p>
+  </div>
+
+  <form class="category-filter__form">
+    <fieldset class="category-filter__fieldset">
+      <legend class="visually-hidden">Product category</legend>
+      <div class="category-filter__options">
+        <label class="category-filter__option">
+          <input
+            class="category-filter__input"
+            type="radio"
+            name="product-category"
+            value="all"
+            checked
+            (change)="onCategorySelected('all')"
+          />
+          <span class="category-filter__choice">
+            <span class="category-filter__all-icon" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="category-filter__name">All products</span>
+          </span>
+        </label>
+
+        @for (category of productCategory(); track category.id) {
+          <label class="category-filter__option">
+            <input
+              class="category-filter__input"
+              type="radio"
+              name="product-category"
+              [value]="category.id"
+              (change)="onCategorySelected(category.id)"
+            />
+            <span class="category-filter__choice">
+              <img
+                class="category-filter__image"
+                [src]="category.image_url"
+                alt=""
+              />
+              <span class="category-filter__name">{{ category.name }}</span>
+            </span>
+          </label>
+        }
+      </div>
+    </fieldset>
+  </form>
+</section>

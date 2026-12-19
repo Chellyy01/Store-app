@@ -1,1 +1,16 @@
-<p>sorting works!</p>
+<section class="sorting" aria-labelledby="sorting-title">
+  <div class="sorting__intro">
+    <p class="sorting__eyebrow">Product list</p>
+    <h2 id="sorting-title" class="sorting__title">Sort products</h2>
+    <p class="sorting__description">Choose how you want to browse the collection.</p>
+  </div>
+
+  <label class="sorting__control" for="product-sort">
+    <span class="sorting__label">Sort by</span>
+    <select class="sorting__select" id="product-sort" name="product-sort" (change)="onSortOptionSelected($any($event.target).value)">
+        @for(option of sortingOptions(); track option.value) {
+            <option [value]="option.value" [selected]="option.value === selectedSortOption()">{{ option.label }}</option>
+        }
+    </select>
+  </label>
+</section>

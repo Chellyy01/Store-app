@@ -1,0 +1,140 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.search-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #e8e5df;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: #20201e;
+  box-shadow: 0 0.25rem 1rem rgb(32 32 30 / 5%);
+}
+
+.search-bar__intro {
+  min-width: 0;
+}
+
+.search-bar__eyebrow {
+  margin: 0 0 0.35rem;
+  color: #756d62;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.search-bar__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.search-bar__form {
+  width: min(100%, 34rem);
+  flex: 0 1 34rem;
+}
+
+.search-bar__label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #41413c;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.search-bar__field {
+  display: flex;
+  min-width: 0;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.3rem;
+  border: 1px solid #d8d4cd;
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.search-bar__field:focus-within {
+  border-color: #756d62;
+  outline: 3px solid rgb(117 109 98 / 22%);
+}
+
+.search-bar__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  margin-left: 0.55rem;
+  color: #756d62;
+}
+
+.search-bar__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.4rem;
+  padding: 0.45rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #20201e;
+  font: inherit;
+}
+
+.search-bar__input::placeholder {
+  color: #77736d;
+  opacity: 1;
+}
+
+.search-bar__button {
+  min-height: 2.4rem;
+  flex: 0 0 auto;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: #252522;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.search-bar__button:hover {
+  background: #45453f;
+}
+
+.search-bar__button:focus-visible {
+  outline: 3px solid #756d62;
+  outline-offset: 3px;
+}
+
+@media (max-width: 36rem) {
+  .search-bar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .search-bar__form {
+    width: 100%;
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 22rem) {
+  .search-bar__button {
+    padding-right: 0.7rem;
+    padding-left: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-bar__button {
+    transition: none;
+  }
+}

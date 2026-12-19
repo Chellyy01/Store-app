@@ -1,1 +1,45 @@
-<p>pagination works!</p>
+<nav class="pagination" aria-label="Product pages">
+  <p class="pagination__summary">
+    Showing <strong>{{ firstProduct() }}–{{ lastProduct() }}</strong> of <strong>{{ totalProducts() }}</strong> products
+  </p>
+
+  <div class="pagination__controls">
+    <button
+      class="pagination__button pagination__button--previous"
+      type="button"
+      aria-label="Previous page"
+      [disabled]="currentPage() === 1"
+      (click)="onPageChange(currentPage() - 1)"
+    >
+      <span aria-hidden="true">&larr;</span>
+      <span class="pagination__button-text">Previous</span>
+      
+    </button>
+
+    <div class="pagination__pages" aria-label="Page selection">
+      @for(page of pageNumbers(); track page) {
+        <button
+          class="pagination__button pagination__page"
+          type="button"
+          [attr.aria-current]="page === currentPage() ? 'page' : null"
+          [attr.aria-label]="'Page ' + page + (page === currentPage() ? ', current page' : '')"
+          (click)="onPageChange(page)"
+          [class.pagination__page--current]="page === currentPage()"
+        >
+          {{ page }}
+          
+        </button>
+      }
+    </div>
+    <button
+      class="pagination__button pagination__button--next"
+      type="button"
+      aria-label="Next page"
+      [disabled]="currentPage() === totalPages()"
+      (click)="onPageChange(currentPage() + 1)"
+    >
+      <span class="pagination__button-text">Next</span>
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+</nav>

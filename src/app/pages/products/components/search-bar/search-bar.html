@@ -1,1 +1,38 @@
-<p>search-bar works!</p>
+<section class="search-bar" aria-labelledby="search-bar-title">
+  <div class="search-bar__intro">
+    <p class="search-bar__eyebrow">Find your next favorite</p>
+    <h2 class="search-bar__title" id="search-bar-title">Search products</h2>
+  </div>
+
+  <form class="search-bar__form" role="search">
+    <label class="search-bar__label" for="product-search">
+      Search by product name or keyword
+    </label>
+    <div class="search-bar__field">
+      <svg
+        class="search-bar__icon"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+        <path
+          d="m16 16 4 4"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+      <input
+        class="search-bar__input"
+        id="product-search"
+        name="q"
+        type="search"
+        placeholder="Search products..."
+        autocomplete="off"
+        [(ngModel)]="searchQuery"
+      />
+      <button (click)="onSearchQueryChange(searchQuery)" class="search-bar__button" type="button">Search</button>
+    </div>
+  </form>
+</section>

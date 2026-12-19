@@ -11,4 +11,5 @@ export interface Product {
     category:	string;
     isFeatured: boolean;
     isDiscounted: boolean;
+    discountPercentage?: number;
 }

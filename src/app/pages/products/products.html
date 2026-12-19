@@ -1,6 +1,34 @@
 <main>
     <h1>Shop All Products</h1>
     <p>Browse our wide selection of products across various categories. Find the perfect items to suit your needs and preferences.</p>
+    <app-search-bar
+        (searchQueryChanged)="onSearchQueryChanged($event)"
+    ></app-search-bar>
+
+    <app-category-filter
+        [productCategory]="productCategory"
+        (productCategorySelected)="onCategorySelected($event)"
+    ></app-category-filter>
+    <app-sorting
+        [sortingOptions]="sortingOptions"
+        [selectedSortOption]="selectedSortOption"
+        (selectedSortOptionChange)="onSortOptionSelected($event)"
+    ></app-sorting>
     <div class="product-grid">
+        @for(product of paginatedProducts(); track product.id) {
+        <app-product-card
+            [product]="product"
+        ></app-product-card>
+        }
     </div>
+
+    <app-pagination
+        [currentPage]="currentPage"
+        [totalPages]="totalPages()"
+        [pageNumbers]="pageNumbersToDisplay()"
+        [firstProduct]="firstProductIndex()"
+        [lastProduct]="lastProductIndex()"
+        [totalProducts]="searchedProducts().length"
+        (pageChanged)="onPageChange($event)"
+    ></app-pagination>
 </main>
