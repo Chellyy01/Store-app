@@ -16,4 +16,10 @@
       ></app-product-purchase>
     </div>
   </main>
+} @else {
+     <section class="product-not-found">
+    <h1>Product Not Found</h1>
+    <p>Sorry, we couldn't find the product you're looking for.</p>
+    <a routerLink="/products">Continue Shopping</a>
+  </section>
 }

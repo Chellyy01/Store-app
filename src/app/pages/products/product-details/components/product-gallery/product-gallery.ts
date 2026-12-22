@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -9,4 +9,10 @@ import { Component, input } from '@angular/core';
 export class ProductGallery {
   images = input.required<string[]>()
   productName = input.required<string>()
+
+  selectedImageIndex = signal(0)
+
+  selectImage(index: number) {
+    this.selectedImageIndex.set(index)
+  }
 }

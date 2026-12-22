@@ -36,7 +36,7 @@
       }
     </p>
 
-    <a class="product-card__details" href="/product-details">View product details</a>
+    <a class="product-card__details" [routerLink]="product().slug">View product details</a>
     <button class="product-card__add-button" type="button" [disabled]="product().stock_quantity === 0">
       @if(product().stock_quantity === 0) {
         Out of stock

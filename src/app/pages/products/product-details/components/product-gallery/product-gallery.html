@@ -1,16 +1,35 @@
-<section class="product-gallery" [attr.aria-label]="productName() + ' image gallery'">
-  @for (image of images(); track $index; let index = $index) {
-    <div
-      class="product-gallery__item"
-      [class.product-gallery__item--main]="index === 0"
-      [class.product-gallery__item--secondary]="index > 0"
-    >
-      <img
-        class="product-gallery__image"
-        [src]="image"
-        [alt]="productName() + (index === 0 ? '' : ' - view ' + (index + 1))"
-        [loading]="index === 0 ? 'eager' : 'lazy'"
-      />
-    </div>
-  }
+
+<section class="product-gallery"
+  [attr.aria-label]="productName() + ' image gallery'">
+
+  <!-- Main image -->
+  <div class="product-gallery__main">
+    <img
+      class="product-gallery__image product-gallery__image--main"
+      [src]="images()[selectedImageIndex()]"
+      [alt]="productName() + ' - selected image'"
+    />
+  </div>
+
+  <!-- Thumbnails -->
+  <div class="product-gallery__thumbnails">
+    @for (image of images(); track image; let index = $index) {
+      <button
+        type="button"
+        class="product-gallery__thumbnail"
+        (click)="selectImage(index)"
+        [class.product-gallery__thumbnail--active]="selectedImageIndex() === index"
+        [attr.aria-pressed]="selectedImageIndex() === index"
+        [attr.aria-label]="'View image ' + (index + 1)"
+      >
+        <img
+          class="product-gallery__image"
+          [src]="image"
+          [alt]="productName() + ' - view ' + (index + 1)"
+          loading="lazy"
+        />
+      </button>
+    }
+  </div>
+
 </section>

@@ -1,27 +1,24 @@
+
 :host {
   display: block;
   min-width: 0;
 }
 
 .product-gallery {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   width: 100%;
-  aspect-ratio: 1.18 / 1;
-}
-
-.product-gallery__item {
-  overflow: hidden;
-  border-radius: 0.35rem;
-  background: #f1f0ee;
-}
-
-.product-gallery__item--main {
-  grid-column: 1;
-  grid-row: 1 / span 2;
   min-width: 0;
+}
+
+/* Main product image */
+.product-gallery__main {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: #f5f4f2;
 }
 
 .product-gallery__image {
@@ -32,24 +29,63 @@
   object-position: center;
 }
 
-.product-gallery__item--secondary {
-  min-height: 0;
+.product-gallery__image--main {
+  transition: transform 0.35s ease;
 }
 
-@media (max-width: 36rem) {
+.product-gallery__main:hover .product-gallery__image--main {
+  transform: scale(1.03);
+}
+
+/* Thumbnail container */
+.product-gallery__thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+/* Individual thumbnail buttons */
+.product-gallery__thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 0.35rem;
+  background-color: #f5f4f2;
+  cursor: pointer;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.product-gallery__thumbnail:hover {
+  opacity: 0.8;
+}
+
+.product-gallery__thumbnail--active {
+  border-color: #222;
+}
+
+.product-gallery__thumbnail:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 3px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
   .product-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto;
-    aspect-ratio: auto;
+    gap: 0.75rem;
   }
 
-  .product-gallery__item--main {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    aspect-ratio: 4 / 3;
+  .product-gallery__thumbnails {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
   }
+}
 
-  .product-gallery__item--secondary {
-    aspect-ratio: 1 / 1;
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery__image--main,
+  .product-gallery__thumbnail {
+    transition: none;
   }
 }
