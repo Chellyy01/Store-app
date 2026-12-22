@@ -1,0 +1,32 @@
+<section class="product-purchase" aria-labelledby="product-purchase-title">
+  <h2 class="product-purchase__title" id="product-purchase-title">Purchase</h2>
+
+  <p class="product-purchase__availability">
+    <span class="product-purchase__stock-indicator" aria-hidden="true"></span>
+    <span>Available</span>
+    <span class="product-purchase__stock-count">5 in stock</span>
+  </p>
+
+  <label class="product-purchase__quantity-label" for="product-quantity">
+    Quantity
+  </label>
+  <select
+    class="product-purchase__quantity"
+    id="product-quantity"
+    name="quantity"
+    aria-describedby="product-quantity-help"
+  >
+    <option value="1" selected>1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+  </select>
+  <p class="product-purchase__help" id="product-quantity-help">
+    Maximum 5 per order
+  </p>
+
+  <button class="product-purchase__button" type="button">
+    Add to Cart
+  </button>
+</section>

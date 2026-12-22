@@ -5,6 +5,7 @@ export interface Product {
     description:	string;
     price:	number;
     image_url:	string;
+    images: string[]
     stock_quantity:	number;
     is_active:	boolean;
     created_at:	string;
