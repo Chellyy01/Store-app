@@ -2,23 +2,41 @@
   <p class="product-information__eyebrow">Product details</p>
 
   <div class="product-information__heading">
-    <h1 class="product-information__name" id="product-name">Modern Leather Shoes</h1>
-    <span class="product-information__discount">10% off</span>
+    <h1 class="product-information__name" id="product-name">{{product().name}}</h1>
+    @if(product().isDiscounted){
+      <span class="product-information__discount">{{product().discountPercentage}}% off</span>
+    }
   </div>
 
-  <p class="product-information__price">$29.99</p>
+  @if(product().isDiscounted) {
+      <p class="product-information__original-price">${{product().price.toFixed(2)}}</p>
 
-  <div class="product-information__stock product-information__stock--available">
+      <p class="product-information__price">${{(product().price * (1- product().discountPercentage! / 100)).toFixed(2)}}</p>
+
+  } @else { 
+          <p class="product-information__price">${{(product().price).toFixed(2)}}</p>
+
+  }
+
+  <p class="product-information__category">
+    <span class="product-information__category-label">Category</span>
+    <span class="product-information__category-value">
+      {{product().category}}
+    </span>
+  </p>
+
+  <div class="product-information__stock" [class.product-information__stock--available]="product().stock_quantity > 0">
     <span class="product-information__stock-indicator" aria-hidden="true"></span>
-    <span>In stock</span>
-    <span class="product-information__stock-count">5 available</span>
+    <span>{{product().stock_quantity > 0 ? 'In stock' : 'Out of STock'}}</span>
+   @if(product().stock_quantity > 0) {
+    <span class="product-information__stock-count">{{product().stock_quantity}} available</span>
+   }
   </div>
 
   <div class="product-information__description">
     <h2 class="product-information__section-title">Description</h2>
     <p>
-      A versatile everyday style with a clean finish, designed to pair easily
-      with your favorite outfits.
+      {{product().description}}
     </p>
   </div>
 </section>

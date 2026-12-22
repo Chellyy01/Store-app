@@ -1,3 +1,11 @@
-<app-product-gallery></app-product-gallery>
-<app-product-information></app-product-information>
+@if(product){
+    <app-product-gallery
+    [productName]="product.name"
+    [images]="product.images"
+    ></app-product-gallery>
+
+    <app-product-information
+    [product]="product"
+    ></app-product-information>
 <app-product-purchase></app-product-purchase>
+}

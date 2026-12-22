@@ -19,5 +19,6 @@ export class ProductDetails {
 
   productSlug: string | null = this.activatedRoute.snapshot.paramMap.get('slug');
 
-  product = this.products.find((p) => p.slug === this.productSlug)
+  product = this.products.find((p) => p.slug === this.productSlug);
+
 }

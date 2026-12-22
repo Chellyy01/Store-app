@@ -54,6 +54,31 @@
   font-weight: 700;
 }
 
+.product-information__category {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: -0.5rem 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.product-information__category-label {
+  color: #62625d;
+}
+.product-information__original-price {
+  text-decoration: line-through;
+}
+.product-information__category-value {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #e8e5df;
+  border-radius: 999px;
+  background: #f7f5f2;
+  color: #41413c;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 .product-information__stock {
   display: flex;
   align-items: center;
