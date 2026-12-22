@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MockCategories, MockProducts } from '../../data/mock-data';
 import { Product } from '../../models/product.model';
 import { ProductCard } from '../../shared/product-card/product-card';
@@ -8,6 +8,7 @@ import { Sorting } from './components/sorting/sorting';
 import { SortOption, SortValue } from '../../models/sort.model';
 import { SearchBar} from '../products/components/search-bar/search-bar';
 import { Pagination } from './components/pagination/pagination';
+import { ProductService } from '../../services/product';
 
 @Component({
   imports: [ProductCard, CategoryFilter, Sorting, SearchBar, Pagination],
@@ -16,6 +17,8 @@ import { Pagination } from './components/pagination/pagination';
   templateUrl: './products.html',
 })
 export class Products {
+  produceService = inject(ProductService)
+
   products: Product[] = MockProducts;
   productCategory: Category[] = MockCategories;
 
