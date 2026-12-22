@@ -3,30 +3,39 @@
 
   <p class="product-purchase__availability">
     <span class="product-purchase__stock-indicator" aria-hidden="true"></span>
+    @if(stockQuantity() > 0) {
     <span>Available</span>
-    <span class="product-purchase__stock-count">5 in stock</span>
+    <span class="product-purchase__stock-count">{{stockQuantity()}} in stock</span>
+    }
+    @else {
+    <span>Out of Stock</span>
+    }
   </p>
 
-  <label class="product-purchase__quantity-label" for="product-quantity">
-    Quantity
-  </label>
-  <select
-    class="product-purchase__quantity"
-    id="product-quantity"
-    name="quantity"
-    aria-describedby="product-quantity-help"
-  >
-    <option value="1" selected>1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-    <option value="5">5</option>
-  </select>
+  @if(stockQuantity() > 0) {
+  <span class="product-purchase__quantity-label">Quantity</span>
+
+  <div class="product-purchase__quantity-control" aria-describedby="product-quantity-help">
+    <button class="product-purchase__quantity-step" type="button" aria-label="Decrease quantity"
+      (click)="decreaseQuantity()" [disabled]="selectedQuantity === 1">
+      &minus;
+    </button>
+    <output class="product-purchase__quantity-value" aria-label="Selected quantity">
+      {{selectedQuantity}}
+    </output>
+    <button class="product-purchase__quantity-step" type="button" aria-label="Increase quantity"
+      (click)="increaseQuantity()" [disabled]="selectedQuantity >= stockQuantity()">
+      &plus;
+    </button>
+  </div>
+
   <p class="product-purchase__help" id="product-quantity-help">
-    Maximum 5 per order
+    Maximum {{stockQuantity()}} per order
   </p>
 
-  <button class="product-purchase__button" type="button">
-    Add to Cart
+  <button class="product-purchase__button" type="button" (click)="onAddToCart()">Add to Cart
   </button>
+  } @else {
+  <p class="product-purchase__unavailable">Sorry this product is curently unavailable</p>
+  }
 </section>

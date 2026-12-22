@@ -1,11 +1,19 @@
 @if(product){
-    <app-product-gallery
-    [productName]="product.name"
-    [images]="product.images"
-    ></app-product-gallery>
+  <main class="product-details">
+    <div class="product-details__gallery">
+      <app-product-gallery
+        [productName]="product.name"
+        [images]="product.images"
+      ></app-product-gallery>
+    </div>
 
-    <app-product-information
-    [product]="product"
-    ></app-product-information>
-<app-product-purchase></app-product-purchase>
+    <div class="product-details__summary">
+      <app-product-information [product]="product"></app-product-information>
+      <app-product-purchase
+      [productId]="product.id"
+      [stockQuantity]="product.stock_quantity"
+      (addToCart)="onAddToCart($event)"
+      ></app-product-purchase>
+    </div>
+  </main>
 }

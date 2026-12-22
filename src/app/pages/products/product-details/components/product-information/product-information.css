@@ -5,21 +5,18 @@
 
 .product-information {
   width: 100%;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border: 1px solid #e8e5df;
-  border-radius: 0.875rem;
-  background: #fff;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #20201e;
-  box-shadow: 0 0.25rem 1rem rgb(32 32 30 / 5%);
+  box-shadow: none;
 }
 
 .product-information__eyebrow {
-  margin: 0 0 0.65rem;
-  color: #756d62;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+  color: #77736d;
+  font-size: 0.8rem;
 }
 
 .product-information__heading {
@@ -32,8 +29,10 @@
 .product-information__name {
   min-width: 0;
   margin: 0;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  line-height: 1.15;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.08;
   overflow-wrap: anywhere;
 }
 
@@ -41,17 +40,17 @@
   flex: 0 0 auto;
   padding: 0.4rem 0.65rem;
   border-radius: 999px;
-  background: #9c3d32;
-  color: #fff;
+  background: #fbe8e6;
+  color: #9c3d32;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .product-information__price {
-  margin: 1.25rem 0;
-  font-size: clamp(1.4rem, 3vw, 1.8rem);
-  font-weight: 700;
+  margin: 0.25rem 0 1rem;
+  font-size: 1.35rem;
+  font-weight: 500;
 }
 
 .product-information__category {
@@ -59,7 +58,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin: -0.5rem 0 1.25rem;
+  margin: 0 0 1rem;
   font-size: 0.9rem;
 }
 
@@ -70,12 +69,8 @@
   text-decoration: line-through;
 }
 .product-information__category-value {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid #e8e5df;
-  border-radius: 999px;
-  background: #f7f5f2;
-  color: #41413c;
-  font-size: 0.82rem;
+  color: #20201e;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
@@ -84,7 +79,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   color: #315b3b;
   font-size: 0.95rem;
   font-weight: 600;
@@ -105,7 +100,7 @@
 
 .product-information__description {
   padding-top: 1.25rem;
-  border-top: 1px solid #e8e5df;
+  border-top: 1px solid #dedbd5;
 }
 
 .product-information__section-title {

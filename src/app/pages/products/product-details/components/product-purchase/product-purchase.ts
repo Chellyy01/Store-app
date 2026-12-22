@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,26 @@ import { Component } from '@angular/core';
   styleUrl: './product-purchase.css',
   templateUrl: './product-purchase.html',
 })
-export class ProductPurchase {}
+export class ProductPurchase {
+  productId = input.required<string>();
+  stockQuantity = input.required<number>()
+
+  addToCart = output<number>();
+  selectedQuantity: number = 1;
+
+  onAddToCart() {
+ this.addToCart.emit(this.selectedQuantity)
+  }
+
+  increaseQuantity() {
+    if(this.selectedQuantity < this.stockQuantity()) {
+          this.selectedQuantity++
+    }
+  }
+
+  decreaseQuantity() {
+    if(this.selectedQuantity > 1) {
+          this.selectedQuantity--
+    }
+  }
+}

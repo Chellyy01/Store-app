@@ -7,12 +7,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.65rem 1rem;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border: 1px solid #e8e5df;
-  border-radius: 0.875rem;
-  background: #fff;
+  padding: 1.25rem 0 0;
+  border: 0;
+  border-top: 1px solid #dedbd5;
+  border-radius: 0;
+  background: transparent;
   color: #20201e;
-  box-shadow: 0 0.25rem 1rem rgb(32 32 30 / 5%);
+  box-shadow: none;
 }
 
 .product-purchase__title,
@@ -58,21 +59,49 @@
   font-weight: 600;
 }
 
-.product-purchase__quantity {
-  width: 5rem;
+.product-purchase__quantity-control {
+  display: inline-flex;
   min-height: 2.75rem;
-  padding: 0.4rem 0.65rem;
+  align-items: center;
   border: 1px solid #d8d4cd;
   border-radius: 0.45rem;
   background: #fff;
+}
+
+.product-purchase__quantity-step {
+  display: grid;
+  width: 2.75rem;
+  min-height: 2.65rem;
+  place-items: center;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
   color: #20201e;
   font: inherit;
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
-.product-purchase__quantity:focus-visible {
+.product-purchase__quantity-step:hover:not(:disabled) {
+  background: #f0eee9;
+}
+
+.product-purchase__quantity-step:focus-visible {
   outline: 3px solid #756d62;
   outline-offset: 2px;
+}
+
+.product-purchase__quantity-step:disabled {
+  color: #aaa69f;
+  cursor: not-allowed;
+}
+
+.product-purchase__quantity-value {
+  min-width: 2rem;
+  color: #20201e;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
 }
 
 .product-purchase__help {
@@ -88,7 +117,7 @@
   padding: 0.75rem 1rem;
   border: 0;
   border-radius: 0.45rem;
-  background: #252522;
+  background: #171717;
   color: #fff;
   font: inherit;
   font-weight: 600;
@@ -97,7 +126,7 @@
 }
 
 .product-purchase__button:hover {
-  background: #45453f;
+  background: #383838;
 }
 
 .product-purchase__button:focus-visible {
@@ -108,12 +137,13 @@
 @media (max-width: 24rem) {
   .product-purchase {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 1rem;
+    padding-top: 1rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-purchase__button {
+  .product-purchase__button,
+  .product-purchase__quantity-step {
     transition: none;
   }
 }

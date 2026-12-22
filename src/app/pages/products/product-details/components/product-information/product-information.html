@@ -25,7 +25,7 @@
     </span>
   </p>
 
-  <div class="product-information__stock" [class.product-information__stock--available]="product().stock_quantity > 0">
+  <div class="product-information__stock" [class.product-information__stock--available]="product().stock_quantity > 0" [class.product-information_stock--unavailable]="product().stock_quantity < 1">
     <span class="product-information__stock-indicator" aria-hidden="true"></span>
     <span>{{product().stock_quantity > 0 ? 'In stock' : 'Out of STock'}}</span>
    @if(product().stock_quantity > 0) {

@@ -21,4 +21,9 @@ export class ProductDetails {
 
   product = this.products.find((p) => p.slug === this.productSlug);
 
+  onAddToCart(quantity: number) {
+    console.log(quantity, this.product?.id)
+    
+  }
+
 }
